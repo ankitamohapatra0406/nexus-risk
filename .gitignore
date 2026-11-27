@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+checkpoints/*.pt
+.env
+*.json
+!package.json
+!tsconfig.json
+service-account*.json
+.DS_Store
+Thumbs.db
