@@ -1,0 +1,29 @@
+name: NexusRisk Math & API CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-math-and-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install CPU PyTorch & Test Dependencies
+        run: |
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir numpy pandas scipy fastapi uvicorn httpx pytest
+
+      - name: Run From-Scratch Math & Axiom Tests
+        run: pytest -v
+
+      - name: Smoke Test FastAPI App Boot
+        run: python -c "from api.main import app; assert app.title.startswith('NexusRisk')"
